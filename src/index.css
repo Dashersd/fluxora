@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", serif;
+  --font-serif-italic: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-brand-orange-50: #fff7ed;
+  --color-brand-orange-100: #ffedd5;
+  --color-brand-orange-500: #f97316;
+  --color-brand-orange-600: #ea580c;
+  --color-brand-orange-700: #c2410c;
+}
+
+/* Custom background ambient glows and grid overlay styles */
+.ambient-glow-1 {
+  background: radial-gradient(circle 500px at 50% -200px, rgba(234, 88, 12, 0.15), transparent 80%);
+}
+
+.ambient-glow-2 {
+  background: radial-gradient(circle 400px at 80% 60%, rgba(249, 115, 22, 0.08), transparent 70%);
+}
+
+.ambient-glow-3 {
+  background: radial-gradient(circle 350px at 15% 85%, rgba(194, 65, 12, 0.08), transparent 70%);
+}
+
+.glow-orange-soft {
+  filter: drop-shadow(0 0 25px rgba(249, 115, 22, 0.3));
+}
+
+.glow-text-orange {
+  text-shadow: 0 0 20px rgba(249, 115, 22, 0.2);
+}
+
+.custom-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Base resets & animations */
+body {
+  background-color: #000000;
+  color: #ffffff;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+}
+
+/* Hide scrollbars completely while keeping scroll functionality */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "Fluxora Hero",
+  "description": "High-fidelity replica of the Fluxora tech landing page hero section.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
