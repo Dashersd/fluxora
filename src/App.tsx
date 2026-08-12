@@ -397,13 +397,13 @@ export default function App() {
           {/* Massively Beautiful & Clean Display Heading - Crafted for Luxury Haute Parfumerie */}
           <h1
             id="hero-header-text"
-            className="text-white text-5xl sm:text-6xl md:text-7xl lg:text-[5.4rem] xl:text-[6.2rem] leading-[1.05] tracking-tight font-display text-left font-normal max-w-4xl"
+            className="text-white text-5xl sm:text-6xl md:text-7xl lg:text-[5.4rem] xl:text-[6.2rem] leading-[1.1] pb-1 tracking-tight font-display text-left font-normal max-w-4xl"
           >
             <span className="italic font-light text-neutral-300 pr-4">Liquid</span>Smoke
             <br />
             <span className="inline-flex flex-wrap items-baseline gap-x-4 mt-2">
               <span className="text-zinc-500 font-sans tracking-[0.2em] uppercase text-2xl lg:text-3xl relative top-[-10px]">Haute</span>
-              <span className="italic font-normal text-white tracking-tight select-none">
+              <span className="italic font-normal text-white tracking-tight select-none pb-2">
                 Parfumerie
               </span>
             </span>
@@ -414,10 +414,15 @@ export default function App() {
           </p>
 
           <div className="mt-12">
-            <button className="group relative inline-flex items-center justify-center gap-4 bg-transparent border-[0.5px] border-white/30 text-white font-light px-10 py-4 rounded-full hover:border-white hover:bg-white/5 transition-all duration-700 cursor-pointer overflow-hidden backdrop-blur-sm">
+            <motion.button 
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 400, damping: 25 }}
+              className="group relative inline-flex items-center justify-center gap-4 bg-transparent border-[0.5px] border-white/30 text-white font-light px-10 py-4 rounded-full hover:border-white hover:bg-white/5 transition-colors duration-700 cursor-pointer overflow-hidden backdrop-blur-sm"
+            >
               <span className="text-xs uppercase tracking-[0.2em] font-sans">Discover The Collection</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform duration-700 text-neutral-400 group-hover:text-white" />
-            </button>
+            </motion.button>
           </div>
 
 
@@ -450,17 +455,19 @@ export default function App() {
             </button>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-16">
             {/* Oud Imperial */}
             <motion.div 
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 1.5, ease: "easeOut", delay: 0.1 }}
-              className="group relative flex flex-col items-center bg-transparent border-[0.5px] border-white/10 rounded-none p-10 hover:border-white/30 transition-colors duration-700 cursor-pointer overflow-hidden"
+              whileHover={{ y: -8 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="group relative flex flex-col items-center bg-transparent border-[0.5px] border-white/10 rounded-none p-10 hover:border-white/30 hover:bg-white/5 transition-colors duration-700 cursor-pointer overflow-hidden col-span-12 md:col-span-5 md:mt-32"
             >
-              <div className="relative w-full h-80 mb-10 overflow-hidden">
-                <img src="/oud_imperial.png" alt="Oud Imperial Perfume" className="w-full h-full object-cover transform group-hover:scale-[1.03] transition-transform duration-[1.5s] ease-out" />
+              <div className="relative w-full aspect-[3/4] mb-10 overflow-hidden">
+                <img src="/oud_imperial.png" alt="Oud Imperial Perfume" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-[1.5s] ease-out" />
               </div>
               <h3 className="text-3xl font-display text-white mb-3 font-normal">Oud Imperial</h3>
               <p className="text-amber-500/80 text-xs tracking-[0.2em] uppercase mb-8 font-sans">Warm & Resinous</p>
@@ -476,11 +483,13 @@ export default function App() {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 1.5, ease: "easeOut", delay: 0.3 }}
-              className="group relative flex flex-col items-center bg-transparent border-[0.5px] border-white/10 rounded-none p-10 hover:border-white/30 transition-colors duration-700 cursor-pointer overflow-hidden"
+              whileHover={{ y: -8 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+              className="group relative flex flex-col items-center bg-transparent border-[0.5px] border-white/10 rounded-none p-10 hover:border-white/30 hover:bg-white/5 transition-colors duration-700 cursor-pointer overflow-hidden col-span-12 md:col-span-6 md:col-start-7"
             >
-              <div className="relative w-full h-80 mb-10 overflow-hidden">
-                <img src="/velvet_iris.png" alt="Velvet Iris Perfume" className="w-full h-full object-cover transform group-hover:scale-[1.03] transition-transform duration-[1.5s] ease-out" />
+              <div className="relative w-full aspect-square mb-10 overflow-hidden">
+                <img src="/velvet_iris.png" alt="Velvet Iris Perfume" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-[1.5s] ease-out" />
               </div>
               <h3 className="text-3xl font-display text-white mb-3 font-normal">Velvet Iris</h3>
               <p className="text-purple-400/80 text-xs tracking-[0.2em] uppercase mb-8 font-sans">Powdery & Floral</p>
@@ -496,11 +505,13 @@ export default function App() {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 1.5, ease: "easeOut", delay: 0.5 }}
-              className="group relative flex flex-col items-center bg-transparent border-[0.5px] border-white/10 rounded-none p-10 hover:border-white/30 transition-colors duration-700 cursor-pointer overflow-hidden"
+              whileHover={{ y: -8 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+              className="group relative flex flex-col items-center bg-transparent border-[0.5px] border-white/10 rounded-none p-10 hover:border-white/30 hover:bg-white/5 transition-colors duration-700 cursor-pointer overflow-hidden col-span-12 md:col-span-5 md:col-start-4 md:-mt-16 z-10"
             >
-              <div className="relative w-full h-80 mb-10 overflow-hidden">
-                <img src="/aegean_marine.png" alt="Aegean Marine Perfume" className="w-full h-full object-cover transform group-hover:scale-[1.03] transition-transform duration-[1.5s] ease-out" />
+              <div className="relative w-full aspect-[4/5] mb-10 overflow-hidden">
+                <img src="/aegean_marine.png" alt="Aegean Marine Perfume" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-[1.5s] ease-out" />
               </div>
               <h3 className="text-3xl font-display text-white mb-3 font-normal">Aegean Marine</h3>
               <p className="text-blue-400/80 text-xs tracking-[0.2em] uppercase mb-8 font-sans">Fresh & Mineral</p>
@@ -518,73 +529,89 @@ export default function App() {
 
       {/* 3. THE OLFACTORY PYRAMID */}
       <section className="relative w-full bg-[#050505] py-40 px-6 border-t border-white/5 z-10">
-        <div className="max-w-4xl mx-auto text-center mb-24">
-          <span className="block text-xs tracking-[0.3em] uppercase text-neutral-500 mb-6 font-sans">Chapter III</span>
-          <h2 className="text-5xl md:text-6xl font-display text-white mb-6 font-normal">The Olfactory Pyramid</h2>
-          <p className="text-neutral-400 text-lg font-light leading-relaxed">Understanding the architecture of a Fluxora fragrance. A symphony of notes designed to evolve with your body chemistry.</p>
-        </div>
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-20 items-start">
+          
+          {/* Sticky Left Column */}
+          <div className="w-full lg:w-1/3 lg:sticky lg:top-32">
+            <span className="block text-xs tracking-[0.3em] uppercase text-neutral-500 mb-6 font-sans">Chapter III</span>
+            <h2 className="text-5xl md:text-6xl font-display text-white mb-6 font-normal">The Olfactory Pyramid</h2>
+            <p className="text-neutral-400 text-lg font-light leading-relaxed">Understanding the architecture of a Fluxora fragrance. A symphony of notes designed to evolve with your body chemistry over time.</p>
+          </div>
 
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Top Notes */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.5, ease: "easeOut" }}
-            className="group flex flex-col items-center text-center p-12 bg-transparent border-[0.5px] border-white/10 hover:border-white/30 hover:bg-white/5 transition-all duration-700 cursor-pointer relative"
-          >
-            <div className="w-16 h-16 rounded-full bg-transparent flex items-center justify-center mb-8 border-[0.5px] border-white/20 group-hover:border-white/50 group-hover:scale-110 transition-all duration-700">
-              <Wind className="w-6 h-6 text-neutral-400 group-hover:text-white transition-colors duration-700" />
-            </div>
-            <h3 className="text-2xl font-display text-white mb-4 font-normal">Top Notes</h3>
-            <p className="text-sm text-neutral-400 mb-8 font-light leading-relaxed">The first impression. Fleeting, vibrant, and energetic components that evaporate quickly.</p>
-            <ul className="text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-sans space-y-3">
-              <li>Sicilian Bergamot</li>
-              <li>Pink Pepper</li>
-              <li>Wild Mint</li>
-            </ul>
-          </motion.div>
+          {/* Scrolling Right Column (Vertical Stack) */}
+          <div className="w-full lg:w-2/3 flex flex-col gap-12 lg:gap-32">
+            {/* Top Notes */}
+            <motion.div 
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+              className="group flex flex-col sm:flex-row items-start sm:items-center gap-10 p-10 bg-transparent border-[0.5px] border-white/10 hover:border-white/30 transition-colors duration-700"
+            >
+              <div className="w-20 h-20 shrink-0 rounded-full bg-transparent flex items-center justify-center border-[0.5px] border-white/20 group-hover:border-white/50 group-hover:scale-110 transition-all duration-700">
+                <Wind className="w-8 h-8 text-neutral-400 group-hover:text-white transition-colors duration-700" />
+              </div>
+              <div>
+                <h3 className="text-3xl font-display text-white mb-4 font-normal">Top Notes</h3>
+                <p className="text-neutral-400 mb-6 font-light leading-relaxed max-w-lg">The first impression. Fleeting, vibrant, and energetic components that evaporate quickly.</p>
+                <div className="flex flex-wrap gap-4 text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-sans">
+                  <span>Sicilian Bergamot</span>
+                  <span className="text-white/20">•</span>
+                  <span>Pink Pepper</span>
+                  <span className="text-white/20">•</span>
+                  <span>Wild Mint</span>
+                </div>
+              </div>
+            </motion.div>
 
-          {/* Heart Notes */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.5, ease: "easeOut", delay: 0.2 }}
-            className="group flex flex-col items-center text-center p-12 bg-transparent border-[0.5px] border-white/10 hover:border-white/30 hover:bg-white/5 transition-all duration-700 cursor-pointer relative transform md:-translate-y-8"
-          >
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent group-hover:via-white transition-all duration-700" />
-            <div className="w-16 h-16 rounded-full bg-transparent flex items-center justify-center mb-8 border-[0.5px] border-white/40 group-hover:border-white group-hover:scale-110 transition-all duration-700">
-              <Flower2 className="w-6 h-6 text-white" />
-            </div>
-            <h3 className="text-2xl font-display text-white mb-4 font-normal">Heart Notes</h3>
-            <p className="text-sm text-neutral-400 mb-8 font-light leading-relaxed">The core aura. Rich, full-bodied botanicals that emerge just as the top notes dissipate.</p>
-            <ul className="text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-sans space-y-3">
-              <li>Florentine Iris</li>
-              <li>Damask Rose</li>
-              <li>Madagascar Ylang</li>
-            </ul>
-          </motion.div>
+            {/* Heart Notes */}
+            <motion.div 
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+              className="group flex flex-col sm:flex-row items-start sm:items-center gap-10 p-10 bg-transparent border-[0.5px] border-white/10 hover:border-white/30 transition-colors duration-700"
+            >
+              <div className="w-20 h-20 shrink-0 rounded-full bg-transparent flex items-center justify-center border-[0.5px] border-white/40 group-hover:border-white group-hover:scale-110 transition-all duration-700">
+                <Flower2 className="w-8 h-8 text-white" />
+              </div>
+              <div>
+                <h3 className="text-3xl font-display text-white mb-4 font-normal">Heart Notes</h3>
+                <p className="text-neutral-400 mb-6 font-light leading-relaxed max-w-lg">The core aura. Rich, full-bodied botanicals that emerge just as the top notes dissipate.</p>
+                <div className="flex flex-wrap gap-4 text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-sans">
+                  <span>Florentine Iris</span>
+                  <span className="text-white/20">•</span>
+                  <span>Damask Rose</span>
+                  <span className="text-white/20">•</span>
+                  <span>Madagascar Ylang</span>
+                </div>
+              </div>
+            </motion.div>
 
-          {/* Base Notes */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.5, ease: "easeOut", delay: 0.4 }}
-            className="group flex flex-col items-center text-center p-12 bg-transparent border-[0.5px] border-white/10 hover:border-white/30 hover:bg-white/5 transition-all duration-700 cursor-pointer relative"
-          >
-            <div className="w-16 h-16 rounded-full bg-transparent flex items-center justify-center mb-8 border-[0.5px] border-white/20 group-hover:border-white/50 group-hover:scale-110 transition-all duration-700">
-              <Droplet className="w-6 h-6 text-neutral-400 group-hover:text-white transition-colors duration-700" />
-            </div>
-            <h3 className="text-2xl font-display text-white mb-4 font-normal">Base Notes</h3>
-            <p className="text-sm text-neutral-400 mb-8 font-light leading-relaxed">The lasting memory. Heavy, molecular compounds that bind to the skin for hours.</p>
-            <ul className="text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-sans space-y-3">
-              <li>Absolute Vetiver</li>
-              <li>Dark Agarwood</li>
-              <li>Oakmoss Extract</li>
-            </ul>
-          </motion.div>
+            {/* Base Notes */}
+            <motion.div 
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+              className="group flex flex-col sm:flex-row items-start sm:items-center gap-10 p-10 bg-transparent border-[0.5px] border-white/10 hover:border-white/30 transition-colors duration-700"
+            >
+              <div className="w-20 h-20 shrink-0 rounded-full bg-transparent flex items-center justify-center border-[0.5px] border-white/20 group-hover:border-white/50 group-hover:scale-110 transition-all duration-700">
+                <Droplet className="w-8 h-8 text-neutral-400 group-hover:text-white transition-colors duration-700" />
+              </div>
+              <div>
+                <h3 className="text-3xl font-display text-white mb-4 font-normal">Base Notes</h3>
+                <p className="text-neutral-400 mb-6 font-light leading-relaxed max-w-lg">The lasting memory. Heavy, molecular compounds that bind to the skin for hours.</p>
+                <div className="flex flex-wrap gap-4 text-[10px] text-neutral-500 uppercase tracking-[0.2em] font-sans">
+                  <span>Absolute Vetiver</span>
+                  <span className="text-white/20">•</span>
+                  <span>Dark Agarwood</span>
+                  <span className="text-white/20">•</span>
+                  <span>Oakmoss Extract</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -605,16 +632,19 @@ export default function App() {
                 { id: "woody", label: "Woody & Resinous", desc: "Smoldering amber and dark agarwood." },
                 { id: "floral", label: "Floral & Powdery", desc: "Delicate iris and damask rose." }
               ].map((item) => (
-                <div 
+                <motion.div 
                   key={item.id}
+                  whileHover={{ scale: 1.02, x: 4 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   onMouseEnter={() => { setActiveAura(item.id as any); setIsHoveringOrb(true); }}
                   onMouseLeave={() => setIsHoveringOrb(false)}
                   onClick={() => { setActiveAura(item.id as any); setShowImage(true); }}
-                  className={`relative p-8 border-[0.5px] transition-all duration-700 cursor-pointer overflow-hidden backdrop-blur-md ${activeAura === item.id ? 'border-white/50 bg-white/10' : 'border-white/10 bg-transparent hover:border-white/30 hover:bg-white/5'}`}
+                  className={`relative p-8 border-[0.5px] transition-colors duration-700 cursor-pointer overflow-hidden backdrop-blur-md ${activeAura === item.id ? 'border-white/50 bg-white/10' : 'border-white/10 bg-transparent hover:border-white/30 hover:bg-white/5'}`}
                 >
                   <h4 className="text-2xl font-display text-white mb-3 font-normal">{item.label}</h4>
                   <p className="text-sm text-neutral-400 font-light">{item.desc}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
 
@@ -626,8 +656,8 @@ export default function App() {
                   initial={{ scale: 0.8, opacity: 0, filter: "blur(20px)" }}
                   animate={{ scale: 1, opacity: 1, filter: "blur(40px)" }}
                   exit={{ scale: 1.1, opacity: 0, filter: "blur(60px)" }}
-                  transition={{ duration: 1.5, ease: "easeInOut" }}
-                  className="absolute w-full h-full rounded-full mix-blend-screen"
+                  transition={{ type: "spring", stiffness: 60, damping: 20 }}
+                  className="absolute w-full h-full rounded-full mix-blend-screen pointer-events-none"
                   style={{
                     background: 
                       activeAura === "woody" ? "radial-gradient(circle, rgba(217,119,6,0.8) 0%, rgba(180,83,9,0.4) 50%, transparent 80%)" :
@@ -694,16 +724,19 @@ export default function App() {
                 { id: "fresh", label: "Fresh & Aquatic", desc: "Ocean spray and sicilian bergamot." },
                 { id: "spicy", label: "Dark & Spicy", desc: "Pink pepper and smoky vetiver." }
               ].map((item) => (
-                <div 
+                <motion.div 
                   key={item.id}
+                  whileHover={{ scale: 1.02, x: -4 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   onMouseEnter={() => { setActiveAura(item.id as any); setIsHoveringOrb(true); }}
                   onMouseLeave={() => setIsHoveringOrb(false)}
                   onClick={() => { setActiveAura(item.id as any); setShowImage(true); }}
-                  className={`relative p-8 border-[0.5px] transition-all duration-700 cursor-pointer overflow-hidden backdrop-blur-md ${activeAura === item.id ? 'border-white/50 bg-white/10' : 'border-white/10 bg-transparent hover:border-white/30 hover:bg-white/5'}`}
+                  className={`relative p-8 border-[0.5px] transition-colors duration-700 cursor-pointer overflow-hidden backdrop-blur-md ${activeAura === item.id ? 'border-white/50 bg-white/10' : 'border-white/10 bg-transparent hover:border-white/30 hover:bg-white/5'}`}
                 >
                   <h4 className="text-2xl font-display text-white mb-3 font-normal">{item.label}</h4>
                   <p className="text-sm text-neutral-400 font-light">{item.desc}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
 
@@ -1276,6 +1309,19 @@ export default function App() {
           <OlfactoryJourneySection />
         </motion.div>
       )}
+
+      {activeTab === "Editorial" && (
+        <motion.div
+          key="editorial"
+          initial={{ opacity: 0, filter: "blur(10px)", y: 20 }}
+          animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+          exit={{ opacity: 0, filter: "blur(10px)", y: -20 }}
+          transition={{ duration: 0.8, ease: "easeInOut" }}
+          className="w-full relative z-10 bg-[#050505]"
+        >
+          <EditorialSection />
+        </motion.div>
+      )}
       </AnimatePresence>
 
     </div>
@@ -1429,15 +1475,15 @@ function OlfactoryEpilogue() {
         {/* The Droplet / Rings */}
         <motion.div style={{ opacity: dropletOpacity, scale: dropletScale }} className="relative z-10 flex items-center justify-center">
           {/* Base Note Ring */}
-          <motion.div style={{ y: ring3Y }} className="absolute w-[300px] md:w-[500px] h-[300px] md:h-[500px] rounded-full border border-amber-500/20 bg-amber-500/5 flex items-center justify-center backdrop-blur-sm">
+          <motion.div style={{ y: ring3Y }} className="absolute w-[300px] md:w-[500px] h-[300px] md:h-[500px] rounded-full translate-x-4 border border-white/5 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] bg-amber-500/5 flex items-center justify-center backdrop-blur-sm">
              <motion.span style={{ opacity: text2Opacity }} className="absolute bottom-8 md:bottom-12 text-[9px] uppercase tracking-[0.3em] text-amber-500/50">Base Notes / Anchors</motion.span>
           </motion.div>
           {/* Heart Note Ring */}
-          <motion.div style={{ y: ring2Y }} className="absolute w-[200px] md:w-[350px] h-[200px] md:h-[350px] rounded-full border border-purple-500/30 bg-purple-500/10 flex items-center justify-center backdrop-blur-md">
+          <motion.div style={{ y: ring2Y }} className="absolute w-[200px] md:w-[350px] h-[200px] md:h-[350px] rounded-full border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] bg-purple-500/10 flex items-center justify-center backdrop-blur-md">
              <motion.span style={{ opacity: text2Opacity }} className="absolute bottom-6 md:bottom-8 text-[9px] uppercase tracking-[0.3em] text-purple-400/60">Heart Notes / Alchemy</motion.span>
           </motion.div>
           {/* Top Note Ring */}
-          <motion.div style={{ y: ring1Y }} className="absolute w-[100px] md:w-[200px] h-[100px] md:h-[200px] rounded-full border border-blue-400/40 bg-blue-400/20 backdrop-blur-xl flex items-center justify-center shadow-[0_0_50px_rgba(96,165,250,0.2)]">
+          <motion.div style={{ y: ring1Y }} className="absolute w-[100px] md:w-[200px] h-[100px] md:h-[200px] rounded-full -translate-x-6 border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] bg-blue-400/5 backdrop-blur-xl flex items-center justify-center">
              <motion.span style={{ opacity: text2Opacity }} className="absolute top-6 md:top-8 text-[9px] uppercase tracking-[0.3em] text-blue-300/80">Top Notes / Awakening</motion.span>
           </motion.div>
         </motion.div>
@@ -1445,12 +1491,14 @@ function OlfactoryEpilogue() {
         {/* Cinematic Text */}
         <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
           <motion.div style={{ opacity: text1Opacity }} className="absolute text-center">
-            <h2 className="text-3xl md:text-6xl font-display text-white font-light mb-4">A single drop...</h2>
+            <h2 className="text-3xl md:text-6xl font-display text-white font-normal mb-4 tracking-tight">
+              A single <span className="italic font-light">drop...</span>
+            </h2>
           </motion.div>
           
           <motion.div style={{ opacity: text2Opacity }} className="absolute text-center px-4">
-            <h2 className="text-3xl md:text-5xl font-display text-white font-light leading-tight">
-              ...contains an entire <br/><span className="italic text-neutral-400">ecosystem of molecules...</span>
+            <h2 className="text-3xl md:text-5xl font-display text-white font-normal leading-tight tracking-tight">
+              ...contains an entire <br/><span className="italic font-light text-neutral-400">ecosystem of molecules...</span>
             </h2>
           </motion.div>
 
@@ -1466,6 +1514,185 @@ function OlfactoryEpilogue() {
         {/* Background Ambient */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.02)_1px,transparent_1px)] [background-size:64px_64px] pointer-events-none z-0" />
       </div>
+    </div>
+  );
+}
+
+function EditorialSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"]
+  });
+  const horizontalX = useTransform(scrollYProgress, [0, 1], ["0%", "-66.66%"]);
+
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
+  const archiveArticles = [
+    { title: "The Anatomy of Oud", tag: "Analysis", img: "/oud_imperial.png" },
+    { title: "Synthetics vs Naturals", tag: "Debate", img: "/velvet_iris.png" },
+    { title: "Grasse: The Dying Art", tag: "Sourcing", img: "/aegean_marine.png" },
+    { title: "Minimalism in Scent", tag: "Design", img: "/oud_imperial.png" }
+  ];
+
+  return (
+    <div className="w-full relative bg-[#050505] text-white">
+      
+      {/* SECTION 1: Asymmetric Bento Grid (Hero) */}
+      <div className="max-w-7xl mx-auto px-6 pt-32 pb-40">
+        <div className="mb-20">
+          <span className="block text-xs tracking-[0.3em] uppercase text-neutral-500 mb-6 font-sans">The Journal</span>
+          <h2 className="text-5xl md:text-7xl font-display font-normal tracking-tight">Editorial</h2>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+          {/* Main Hero Article */}
+          <motion.div 
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="md:col-span-8 group cursor-pointer relative"
+          >
+            <div className="w-full aspect-[16/10] overflow-hidden bg-white/5 mb-8">
+              <img src="/velvet_iris.png" alt="Featured" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-[2s] ease-out mix-blend-screen opacity-80" />
+            </div>
+            <span className="text-xs uppercase tracking-[0.2em] text-neutral-400 font-sans block mb-4">Featured / Vol. IV</span>
+            <h3 className="text-4xl md:text-5xl font-display font-normal mb-4">The Silence of <span className="italic font-light">Iris</span></h3>
+            <p className="text-neutral-400 font-light max-w-lg leading-relaxed">Extracting the butter of the Iris pallida takes three years. Why patience remains the ultimate luxury in modern perfumery.</p>
+          </motion.div>
+
+          {/* Side Articles */}
+          <div className="md:col-span-4 flex flex-col gap-8 md:gap-12 md:mt-32">
+            <motion.div 
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="p-10 bg-[#0a0a0a] border-[0.5px] border-white/10 group cursor-pointer hover:border-white/30 transition-colors duration-700"
+            >
+              <span className="text-[9px] uppercase tracking-[0.3em] text-neutral-500 font-sans block mb-8">Interview</span>
+              <h4 className="text-2xl font-display font-normal mb-6">"Perfection is when there is nothing left to <span className="italic">remove.</span>"</h4>
+              <div className="w-8 h-[1px] bg-white/20" />
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="p-10 bg-[#0a0a0a] border-[0.5px] border-white/10 group cursor-pointer hover:border-white/30 transition-colors duration-700 relative overflow-hidden"
+            >
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(217,119,6,0.1),transparent_50%)] pointer-events-none" />
+              <span className="text-[9px] uppercase tracking-[0.3em] text-neutral-500 font-sans block mb-8">Sourcing</span>
+              <h4 className="text-2xl font-display font-normal mb-6">The Ambergris Dilemma</h4>
+              <p className="text-xs text-neutral-400 font-light leading-relaxed">Navigating the ethical boundaries of oceanic sourcing.</p>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
+      {/* SECTION 2: Cinematic Horizontal Scroll */}
+      <div ref={containerRef} className="h-[300vh] w-full bg-[#020202]">
+        <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center border-y border-white/5">
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-purple-500/5 rounded-full blur-[120px]" />
+          </div>
+
+          <motion.div style={{ x: horizontalX }} className="flex min-w-max h-full">
+            
+            {/* Gallery Item 1 */}
+            <div className="w-screen shrink-0 flex justify-center items-center">
+              <div className="w-[80vw] md:w-[60vw] flex flex-col md:flex-row items-center gap-12 group">
+                <div className="w-full md:w-3/5 aspect-[4/5] overflow-hidden bg-white/5 relative">
+                   <img src="/oud_imperial.png" className="absolute inset-0 w-full h-full object-cover mix-blend-screen opacity-70 group-hover:scale-105 transition-transform duration-[2s]" />
+                   <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(0,0,0,0.8)] pointer-events-none" />
+                </div>
+                <div className="w-full md:w-2/5">
+                  <span className="text-xs tracking-[0.3em] uppercase text-neutral-500 mb-6 block font-sans">01 / The Raw Material</span>
+                  <h3 className="text-5xl font-display mb-6 tracking-tight">Smoldering <br/><span className="italic font-light text-amber-500">Agarwood</span></h3>
+                  <p className="text-neutral-400 font-light leading-relaxed">The infection that creates a masterpiece. Oud is born from defense, resulting in the most complex resin known to man.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Gallery Item 2 */}
+            <div className="w-screen shrink-0 flex justify-center items-center">
+              <div className="w-[80vw] md:w-[60vw] flex flex-col md:flex-row items-center gap-12 group">
+                <div className="w-full md:w-3/5 aspect-[4/5] overflow-hidden bg-white/5 relative">
+                   <img src="/aegean_marine.png" className="absolute inset-0 w-full h-full object-cover mix-blend-screen opacity-70 group-hover:scale-105 transition-transform duration-[2s]" />
+                   <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(0,0,0,0.8)] pointer-events-none" />
+                </div>
+                <div className="w-full md:w-2/5">
+                  <span className="text-xs tracking-[0.3em] uppercase text-neutral-500 mb-6 block font-sans">02 / The Extraction</span>
+                  <h3 className="text-5xl font-display mb-6 tracking-tight">Cold <br/><span className="italic font-light text-blue-400">Enfleurage</span></h3>
+                  <p className="text-neutral-400 font-light leading-relaxed">Reviving the ancient 18th-century technique of capturing delicate floral notes in odorless fat, preserving molecules that heat destroys.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Gallery Item 3 */}
+            <div className="w-screen shrink-0 flex justify-center items-center">
+              <div className="w-[80vw] md:w-[60vw] flex flex-col md:flex-row items-center gap-12 group">
+                <div className="w-full md:w-3/5 aspect-[4/5] overflow-hidden bg-white/5 relative">
+                   <img src="/velvet_iris.png" className="absolute inset-0 w-full h-full object-cover mix-blend-screen opacity-70 group-hover:scale-105 transition-transform duration-[2s]" />
+                   <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(0,0,0,0.8)] pointer-events-none" />
+                </div>
+                <div className="w-full md:w-2/5">
+                  <span className="text-xs tracking-[0.3em] uppercase text-neutral-500 mb-6 block font-sans">03 / The Form</span>
+                  <h3 className="text-5xl font-display mb-6 tracking-tight">Liquid <br/><span className="italic font-light text-purple-400">Architecture</span></h3>
+                  <p className="text-neutral-400 font-light leading-relaxed">The final vessel. A monolithic glass construct designed to trap light and preserve the molecular integrity of the juice.</p>
+                </div>
+              </div>
+            </div>
+
+          </motion.div>
+        </div>
+      </div>
+
+      {/* SECTION 3: Brutalist Index (Archives) */}
+      <div className="w-full bg-black py-40 relative">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="mb-32 flex justify-between items-end border-b-[0.5px] border-white/20 pb-8">
+            <h2 className="text-4xl font-display font-light">The Archives</h2>
+            <span className="text-xs tracking-[0.2em] uppercase text-neutral-500 font-sans">Index</span>
+          </div>
+
+          <div className="flex flex-col relative z-10">
+            {archiveArticles.map((article, i) => (
+              <motion.div 
+                key={i}
+                onMouseEnter={() => setHoveredIndex(i)}
+                onMouseLeave={() => setHoveredIndex(null)}
+                className="group border-b-[0.5px] border-white/10 py-12 cursor-pointer flex flex-col md:flex-row md:items-center justify-between relative hover:bg-white/[0.02] transition-colors duration-500 px-4 -mx-4"
+              >
+                <div className="flex items-center gap-12 z-10">
+                  <span className="text-sm font-sans text-neutral-600 tracking-[0.2em]">{(i+1).toString().padStart(2, '0')}</span>
+                  <h3 className="text-4xl md:text-6xl font-display font-normal text-neutral-400 group-hover:text-white transition-colors duration-500 tracking-tight">{article.title}</h3>
+                </div>
+                <div className="z-10 mt-6 md:mt-0 ml-16 md:ml-0">
+                  <span className="text-[10px] uppercase tracking-[0.2em] px-4 py-2 border-[0.5px] border-white/20 text-neutral-400 group-hover:border-white/50 group-hover:text-white transition-colors duration-500 rounded-full font-sans">
+                    {article.tag}
+                  </span>
+                </div>
+
+                {/* Hover Reveal Image */}
+                <AnimatePresence>
+                  {hoveredIndex === i && (
+                    <motion.div 
+                      initial={{ opacity: 0, scale: 0.9, rotate: -5 }}
+                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                      exit={{ opacity: 0, scale: 0.9, rotate: 5 }}
+                      transition={{ duration: 0.4, ease: "easeOut" }}
+                      className="absolute right-1/4 top-1/2 -translate-y-1/2 w-64 aspect-[3/4] z-0 pointer-events-none overflow-hidden hidden md:block border-[0.5px] border-white/20 shadow-2xl"
+                    >
+                      <img src={article.img} className="w-full h-full object-cover mix-blend-screen opacity-60" />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+
     </div>
   );
 }
